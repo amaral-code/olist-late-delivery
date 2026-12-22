@@ -1,0 +1,45 @@
+version: 2
+models:
+  - name: fct_orders
+    description: One row per order, with delivery, survey and next purchase.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_key}}
+      - name: seller_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_seller'), field: seller_key}}
+      - name: product_key
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_product'), field: product_key}}
+      - name: order_date
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_date'), field: date_day}}
+      - name: days_late
+        description: Calendar days after the promised date. Zero or less is on time.
+      - name: next_order_at
+        description: First order the same person placed after receiving this one.
+  - name: fct_order_items
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships: {arguments: {to: ref('fct_orders'), field: order_id}}
+  - name: dim_customer
+    columns:
+      - name: customer_key
+        data_tests: [unique, not_null]
+  - name: dim_seller
+    columns:
+      - name: seller_key
+        data_tests: [unique, not_null]
+  - name: dim_product
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
