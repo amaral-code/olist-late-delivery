@@ -1,0 +1,8 @@
+relationship 9bb62ddf-e406-596d-bfc9-e948824fc8a6
+	fromColumn: Deliveries.Month
+	toColumn: Months.Month
+
+relationship 4e0fcc99-2b7b-5b93-a5f1-cd253df49d51
+	fromColumn: Deliveries.State
+	toColumn: States.State
+

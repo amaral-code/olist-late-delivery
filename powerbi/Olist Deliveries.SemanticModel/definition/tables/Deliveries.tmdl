@@ -1,0 +1,100 @@
+table Deliveries
+	lineageTag: 92dd1511-0e35-5de5-9610-55da63acfc3c
+
+	column Month
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 32140f96-cd27-583c-98bb-698e986b4580
+		summarizeBy: none
+		sourceColumn: Month
+
+	column State
+		dataType: string
+		lineageTag: 79ca200c-b2be-5ee6-985f-107d433c3604
+		summarizeBy: none
+		sourceColumn: State
+
+	column Category
+		dataType: string
+		lineageTag: a76e7aa2-46fc-5a74-b78a-d5a401b9e171
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Orders
+		dataType: int64
+		isHidden
+		lineageTag: 2f9b91c2-881d-5bbb-9fe2-84d62025abe5
+		summarizeBy: none
+		sourceColumn: Orders
+
+	column 'Late orders'
+		dataType: int64
+		isHidden
+		lineageTag: 3c8ca7c2-02b0-5caf-88fe-8753e976878f
+		summarizeBy: none
+		sourceColumn: Late orders
+
+	column Reviews
+		dataType: int64
+		isHidden
+		lineageTag: 8308034f-b8c4-5990-ab57-1200c9c0a7b6
+		summarizeBy: none
+		sourceColumn: Reviews
+
+	column Stars
+		dataType: int64
+		isHidden
+		lineageTag: b2b5b433-38d1-5b21-96fa-ea5400542d99
+		summarizeBy: none
+		sourceColumn: Stars
+
+	column 'One star'
+		dataType: int64
+		isHidden
+		lineageTag: a86bfc80-12ab-561a-b212-c36009f8d0d3
+		summarizeBy: none
+		sourceColumn: One star
+
+	column 'Delivery days'
+		dataType: int64
+		isHidden
+		lineageTag: 1c8fe332-e350-5899-8e71-ffccea7130f9
+		summarizeBy: none
+		sourceColumn: Delivery days
+
+	column 'Promised days'
+		dataType: int64
+		isHidden
+		lineageTag: 4ae1c5b2-3a5a-5b1f-9b34-806b4ad0058a
+		summarizeBy: none
+		sourceColumn: Promised days
+
+	column 'Goods value'
+		dataType: double
+		isHidden
+		lineageTag: 23a042dd-0845-5960-9855-fcdba04a98f8
+		summarizeBy: none
+		sourceColumn: Goods value
+
+	column 'First orders'
+		dataType: int64
+		isHidden
+		lineageTag: 6cbf3b2a-5e58-5bbd-b331-942055fa9006
+		summarizeBy: none
+		sourceColumn: First orders
+
+	column 'Repeat buyers'
+		dataType: int64
+		isHidden
+		lineageTag: ce62e234-bbcc-56f7-b6ae-c62694eb2b48
+		summarizeBy: none
+		sourceColumn: Repeat buyers
+
+	partition Deliveries = m
+		mode: import
+		source =
+				let
+				    Csv = ReadCsv("Deliveries"),
+				    Typed = Table.TransformColumnTypes(Csv, {{"Month", type date}, {"State", type text}, {"Category", type text}, {"Orders", Int64.Type}, {"Late orders", Int64.Type}, {"Reviews", Int64.Type}, {"Stars", Int64.Type}, {"One star", Int64.Type}, {"Delivery days", Int64.Type}, {"Promised days", Int64.Type}, {"Goods value", type number}, {"First orders", Int64.Type}, {"Repeat buyers", Int64.Type}}, "en-US")
+				in
+				    Typed

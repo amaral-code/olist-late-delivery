@@ -1,0 +1,68 @@
+table Measures
+	lineageTag: e6b7714a-9fc7-50a1-99fe-4a41f293fc3c
+
+	/// Orders with a delivery date.
+	measure 'Delivered orders' = SUM(Deliveries[Orders])
+		formatString: #,0
+		lineageTag: eaebe2f9-0977-5faa-aaeb-b3bc49ae34bf
+
+	/// Delivered on a calendar day after the promised date.
+	measure 'Late rate' = DIVIDE(SUM(Deliveries[Late orders]), [Delivered orders])
+		formatString: 0.0%
+		lineageTag: cab2be3e-e608-5665-9dc8-02217a127061
+
+	/// Stars from 1 to 5, first review of each order.
+	measure 'Average score' = DIVIDE(SUM(Deliveries[Stars]), SUM(Deliveries[Reviews]))
+		formatString: 0.00
+		lineageTag: 9c7f9885-30e9-55b0-a2c2-3ad5f2f67183
+
+	/// Used in place of NPS, which Olist does not measure.
+	measure 'One-star share' = DIVIDE(SUM(Deliveries[One star]), SUM(Deliveries[Reviews]))
+		formatString: 0.0%
+		lineageTag: c8062870-296b-5562-a143-32da3fa04169
+
+	/// Calendar days from purchase to delivery.
+	measure 'Average delivery days' = DIVIDE(SUM(Deliveries[Delivery days]), [Delivered orders])
+		formatString: 0.0
+		lineageTag: d3c01e25-9c21-58cb-9b0f-9006f068fee9
+
+	/// Calendar days from purchase to the promised date.
+	measure 'Average promised days' = DIVIDE(SUM(Deliveries[Promised days]), [Delivered orders])
+		formatString: 0.0
+		lineageTag: 2b766d97-65c3-5d61-8391-57d83e5cfa93
+
+	/// First orders with the full 180 days observed.
+	measure 'Repeat purchase in 180 days' = DIVIDE(SUM(Deliveries[Repeat buyers]), SUM(Deliveries[First orders]))
+		formatString: 0.00%
+		lineageTag: 1e042fa2-b67c-534a-9a2e-a7294395fe33
+
+	/// Price of the goods, without freight.
+	measure 'Goods sold' = SUM(Deliveries[Goods value])
+		formatString: \R\$ #,0
+		lineageTag: b7310117-382c-56ec-9ecd-2c08d88fafe2
+
+	/// Regression estimate against orders 8 to 14 days early.
+	measure 'Effect on score' = SUM(Dose[Effect])
+		formatString: 0.00
+		lineageTag: 1951a985-bcd0-5e11-a33b-a270ca135ea3
+
+	/// Walk-forward simulation, by state.
+	measure 'Late rate, route dates' = AVERAGE(States[Late with route dates])
+		formatString: 0.0%
+		lineageTag: 3f054a5a-3191-53f0-bbe3-13dd0d54f2e3
+
+	/// Same orders as the simulation.
+	measure 'Late rate, Olist dates' = AVERAGE(States[Late now])
+		formatString: 0.0%
+		lineageTag: 61b1e541-172c-5129-a05f-f1c0fd18d651
+
+	column Unused
+		dataType: string
+		isHidden
+		lineageTag: cacbe89f-917d-557f-b275-191670b0c94e
+		summarizeBy: none
+		sourceColumn: Unused
+
+	partition Measures = m
+		mode: import
+		source = #table(type table [Unused = text], {})

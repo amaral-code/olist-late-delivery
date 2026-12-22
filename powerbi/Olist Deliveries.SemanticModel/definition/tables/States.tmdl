@@ -1,0 +1,51 @@
+table States
+	lineageTag: 32a5785a-7da9-5b09-92e2-ebf4fe059b67
+
+	column State
+		dataType: string
+		lineageTag: d57bef8c-78fa-5a1b-ae32-85ad6314c423
+		summarizeBy: none
+		sourceColumn: State
+
+	column Name
+		dataType: string
+		lineageTag: 4a8607fa-6862-5886-a6a6-edee1f180c72
+		summarizeBy: none
+		sourceColumn: Name
+
+	column 'Late now'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: a419c181-f9a2-54a9-ab6a-1b49589eb54a
+		summarizeBy: none
+		sourceColumn: Late now
+
+	column 'Late with route dates'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: e58de234-f25c-5d70-945f-7ef86f4bf6b6
+		summarizeBy: none
+		sourceColumn: Late with route dates
+
+	column 'Promise now'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 99a349ef-3b8d-5bcf-b257-8f72d63a489a
+		summarizeBy: none
+		sourceColumn: Promise now
+
+	column 'Promise with route dates'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7fb16451-1249-5db1-b837-1e943ee73f1b
+		summarizeBy: none
+		sourceColumn: Promise with route dates
+
+	partition States = m
+		mode: import
+		source =
+				let
+				    Csv = ReadCsv("States"),
+				    Typed = Table.TransformColumnTypes(Csv, {{"State", type text}, {"Name", type text}, {"Late now", type number}, {"Late with route dates", type number}, {"Promise now", type number}, {"Promise with route dates", type number}}, "en-US")
+				in
+				    Typed
