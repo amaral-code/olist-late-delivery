@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: ruff check .
+      # from the raw download to the published files, with the 34 dbt tests in the middle
+      - run: python run.py
+      - run: pytest -q
+      # the numbers in the repository must be the ones this run produced
+      - run: python tests/compare_results.py
