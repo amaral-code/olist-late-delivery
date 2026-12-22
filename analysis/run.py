@@ -36,9 +36,14 @@ def calculate(df: pd.DataFrame) -> tuple[dict, dict[str, pd.DataFrame]]:
     value = repurchase.value(df, repeat)
     numbers["repurchase"]["lost_total"] = float(value.lost.sum())
     numbers["repurchase"]["lost_total_worst_case"] = float(value.lost_worst_case.sum())
-    category = df.groupby("category").agg(orders=("late", "size"), late_rate=("late", "mean"), score=("score", "mean")).query("orders >= 1000").sort_values("late_rate", ascending=False).reset_index()
-    monthly = df.groupby("month").agg(orders=("late", "size"), late_rate=("late", "mean"), score=("score", "mean"), delivery_days=("delivery_days", "mean"), promised_days=("promised_days", "mean")).query("orders >= 100").reset_index()
-    state = value.merge(df.groupby("state").agg(score=("score", "mean"), delivery_days=("delivery_days", "mean")).reset_index(), on="state").merge(promise.summary(sim, "state")[["state", "late_now", "late_new", "promised_now", "promised_new"]], on="state")
+    category = (df.groupby("category").agg(orders=("late", "size"), late_rate=("late", "mean"), score=("score", "mean"))
+                .query("orders >= 1000").sort_values(["late_rate", "category"], ascending=[False, True]).reset_index())
+    monthly = (df.groupby("month").agg(orders=("late", "size"), late_rate=("late", "mean"), score=("score", "mean"),
+                                       delivery_days=("delivery_days", "mean"), promised_days=("promised_days", "mean"))
+               .query("orders >= 100").reset_index())
+    averages = df.groupby("state").agg(score=("score", "mean"), delivery_days=("delivery_days", "mean")).reset_index()
+    simulated = promise.summary(sim, "state").drop(columns="orders")
+    state = value.merge(averages, on="state").merge(simulated, on="state")
     return numbers, {"dose": effect.dose(m), "state": state, "category": category, "monthly": monthly}
 
 
