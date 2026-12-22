@@ -1,0 +1,102 @@
+{
+  "delivered_orders": 96470,
+  "used_in_models": 95976,
+  "first_day": "2016-09-15",
+  "last_day": "2018-08-29",
+  "late_orders": 6534,
+  "late_rate": 0.0677,
+  "goods_value": 13220248.93,
+  "late_effect": {
+    "score": {
+      "raw": {
+        "effect": -2.0193,
+        "low": -2.0669,
+        "high": -1.9717
+      },
+      "regression": {
+        "effect": -1.9805,
+        "low": -2.0297,
+        "high": -1.9313
+      },
+      "similar_orders": {
+        "effect": -1.943,
+        "low": -1.9898,
+        "high": -1.8827
+      },
+      "late_orders_matched": 0.9902
+    },
+    "one_star": {
+      "raw": {
+        "effect": 0.471,
+        "low": 0.4571,
+        "high": 0.4848
+      },
+      "regression": {
+        "effect": 0.4647,
+        "low": 0.4509,
+        "high": 0.4784
+      },
+      "similar_orders": {
+        "effect": 0.4606,
+        "low": 0.4463,
+        "high": 0.4746
+      },
+      "late_orders_matched": 0.9902
+    },
+    "e_value": 15.5204,
+    "orders": 95331
+  },
+  "speed_when_on_time": {
+    "effect": -0.0262,
+    "low": -0.0285,
+    "high": -0.024
+  },
+  "survey_timing": {
+    "answered_before_share": 0.7015,
+    "score_before": 1.6568,
+    "score_after": 3.7213,
+    "score_on_time": 4.2908
+  },
+  "late_when_seller_ships_late": 0.2082,
+  "late_when_seller_ships_on_time": 0.0538,
+  "late_orders_with_seller_late": 0.2777,
+  "repurchase": {
+    "customers": 52161,
+    "rate_on_time": 0.0186,
+    "rate_late": 0.0132,
+    "raw": {
+      "effect": -0.0054,
+      "low": -0.0099,
+      "high": -0.0009
+    },
+    "regression": {
+      "effect": -0.0038,
+      "low": -0.0083,
+      "high": 0.0007
+    },
+    "lost_total": 3530.2271,
+    "lost_total_worst_case": 7681.9083
+  },
+  "promise_all": {
+    "orders": 88498.0,
+    "late_now": 0.0695,
+    "late_new": 0.0621,
+    "promised_now": 23.8663,
+    "promised_new": 25.2004
+  },
+  "promise_targeted": {
+    "states": [
+      "CE",
+      "RJ",
+      "BA",
+      "ES"
+    ],
+    "orders": 17257,
+    "late_now": 0.126,
+    "late_new": 0.0826,
+    "days_added": 4.869,
+    "late_avoided": 749,
+    "share_of_all_late": 0.1217,
+    "one_star_avoided": 348
+  }
+}
